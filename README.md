@@ -3,6 +3,37 @@
 **Author:** Soyel (`soyelaftab03@gmail.com`)  
 **Repository:** https://github.com/soyel-03/YES-BANK-  
 **Project Type:** Exploratory Data Analysis (EDA) & Time-Series Regression  
+**Environment:** Python `3.12` | `scikit-learn==1.8.0` | Leak-Free Chronological Validation
+
+---
+
+## Quick Deliverables Viewer (View Everything Directly on GitHub)
+
+| Deliverable | View Directly in Browser | Download / Colab |
+|---|---|---|
+| **Insights Presentation (Interactive PDF)** | [Open PDF Presentation in GitHub](presentation/YES_Bank_Stock_Price_Prediction_Insights.pdf) | [Download `.pptx`](presentation/YES_Bank_Stock_Price_Prediction_Insights.pptx) |
+| **Presentation Slide Gallery (All 13 Slides)** | [Browse All 13 Slides Inline](presentation/README.md) | — |
+| **EDA Notebook (`20 UBM Charts`)** | [Open EDA Notebook](notebooks/YES_Bank_Stock_Price_EDA.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/soyel-03/YES-BANK-/blob/main/notebooks/YES_Bank_Stock_Price_EDA.ipynb) |
+| **ML Modeling Notebook (`15 Charts + TS CV`)** | [Open ML Notebook](notebooks/YES_Bank_Stock_Price_ML_Prediction.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/soyel-03/YES-BANK-/blob/main/notebooks/YES_Bank_Stock_Price_ML_Prediction.ipynb) |
+| **Model & Portability Verification CLI** | [`predict.py`](predict.py) | Run `python predict.py` |
+| **Saved CV-Selected Model (`sklearn==1.8.0`)** | [`yes_bank_best_elasticnet_model.joblib`](models/yes_bank_best_elasticnet_model.joblib) | [Portable JSON Weights](models/yes_bank_best_elasticnet_params.json) |
+| **Historical Dataset (`185 Monthly Rows`)** | [`data_YesBank_StockPrices.csv`](data/data_YesBank_StockPrices.csv) | — |
+
+---
+
+## Executive Presentation Preview
+
+> **Full Deck:** View the [interactive PDF presentation](presentation/YES_Bank_Stock_Price_Prediction_Insights.pdf), browse all [13 slides inline](presentation/README.md), or download the source [`.pptx` deck](presentation/YES_Bank_Stock_Price_Prediction_Insights.pptx).
+
+![Slide 01 — Title & Key Results](presentation/slides/Slide01.png)
+
+<details>
+<summary><strong>Preview Key Modeling & Results Slides (Slides 9 & 10) — Click to Expand</strong></summary>
+
+![Slide 09 — Training-Only TimeSeriesSplit CV Selection](presentation/slides/Slide09.png)
+![Slide 10 — Complete CV & Held-Out Test Comparison](presentation/slides/Slide10.png)
+
+</details>
 
 ---
 
@@ -20,24 +51,25 @@ This project investigates YES Bank's historical monthly equity behavior (`Jul 20
 YES-BANK-/
 ├── README.md
 ├── requirements.txt
+├── predict.py
 ├── .gitignore
 ├── data/
 │   └── data_YesBank_StockPrices.csv
 ├── models/
-│   └── yes_bank_best_elasticnet_model.joblib
+│   ├── yes_bank_best_elasticnet_model.joblib
+│   └── yes_bank_best_elasticnet_params.json
 ├── notebooks/
 │   ├── YES_Bank_Stock_Price_EDA.ipynb
 │   └── YES_Bank_Stock_Price_ML_Prediction.ipynb
 └── presentation/
-    └── YES_Bank_Stock_Price_Prediction_Insights.pptx
+    ├── README.md
+    ├── YES_Bank_Stock_Price_Prediction_Insights.pptx
+    ├── YES_Bank_Stock_Price_Prediction_Insights.pdf
+    └── slides/
+        ├── Slide01.png
+        ├── ...
+        └── Slide13.png
 ```
-
-### Quick Links
-- **EDA Notebook (20 UBM Charts):** [notebooks/YES_Bank_Stock_Price_EDA.ipynb](notebooks/YES_Bank_Stock_Price_EDA.ipynb)
-- **ML Modeling Notebook:** [notebooks/YES_Bank_Stock_Price_ML_Prediction.ipynb](notebooks/YES_Bank_Stock_Price_ML_Prediction.ipynb)
-- **Insights Presentation:** [presentation/YES_Bank_Stock_Price_Prediction_Insights.pptx](presentation/YES_Bank_Stock_Price_Prediction_Insights.pptx)
-- **Saved CV-Selected Model:** [models/yes_bank_best_elasticnet_model.joblib](models/yes_bank_best_elasticnet_model.joblib)
-- **Historical Dataset:** [data/data_YesBank_StockPrices.csv](data/data_YesBank_StockPrices.csv)
 
 ---
 
@@ -69,40 +101,42 @@ Because `Close` is an I(1) non-stationary series (`ADF p = 0.3291`) and monthly 
 
 ---
 
-## 5. Model Results & Selection
+## 5. Model Results & Selection (`scikit-learn==1.8.0`)
 
-| Model | Mean Fold CV RMSE (₹) | Pooled OOF CV RMSE (₹) | Pooled OOF R² | Held-Out Test MAE (₹) | Held-Out Test MSE (₹²) | Held-Out Test RMSE (₹) | Held-Out Test R² |
+| Model | Mean Fold CV RMSE (₹) | Pooled OOF R² | Train RMSE (₹) | Test MAE (₹) | Test MSE (₹²) | Test RMSE (₹) | Test R² |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **ML Model 1: ElasticNet (Tuned, `LogX -> LogY`) ★** | **14.13** | **15.85** | **0.9661** | **23.25** | **1,418.53** | **37.66** | **0.9136** |
-| ML Model 3: Gradient Boosting (Tuned) | 41.14 | 55.36 | 0.5861 | 20.83 | 1,232.73 | 35.11 | 0.9249 |
-| ML Model 2: Random Forest (Tuned) | 42.11 | 56.76 | 0.5650 | 22.80 | 1,276.90 | 35.73 | 0.9222 |
+| **ML Model 1: ElasticNet (Tuned, `LogX -> LogY`) ★** | **14.13** | **0.9661** | **12.59** | **23.25** | **1,418.53** | **37.66** | **0.9136** |
+| ML Model 3: Gradient Boosting (Tuned) | 41.13 | 0.5863 | 5.92 | 20.83 | 1,232.73 | 35.11 | 0.9249 |
+| ML Model 2: Random Forest (Tuned) | 42.10 | 0.5652 | 7.05 | 22.94 | 1,285.38 | 35.85 | 0.9217 |
+| ML Model 2: Random Forest (Baseline) | 42.28 | 0.5630 | 5.39 | 22.46 | 1,260.76 | 35.51 | 0.9232 |
+| ML Model 3: Gradient Boosting (Baseline) | 43.46 | 0.5399 | 2.63 | 23.65 | 1,299.99 | 36.06 | 0.9208 |
+| ML Model 1: ElasticNet (Baseline) | 75.72 | -0.3397 | 74.18 | 98.72 | 17,900.21 | 133.79 | -0.0902 |
 | Baseline: Naive (`Close_{t-1}`) | — | — | — | 23.36 | 1,467.93 | 38.31 | 0.9106 |
 | Baseline: Naive (`Open_t`) | 11.87 | — | — | 23.46 | 1,502.27 | 38.76 | 0.9085 |
 
-- **CV-Selected Final Model:** **Tuned ElasticNet (`alpha=0.001, l1_ratio=0.9`, Log-Conditioned Pipeline)** won training-only `TimeSeriesSplit` CV by nearly 3× (`CV RMSE ₹14.13` vs. `₹41.14` GBR and `₹42.11` RF) because log-linear models extrapolate smoothly above rising historical price ceilings, whereas tree ensembles cannot extrapolate beyond prior training leaf maxima (`₹361.96`).
+- **CV-Selected Final Model:** **Tuned ElasticNet (`alpha=0.001, l1_ratio=0.9`, Log-Conditioned Pipeline)** won training-only `TimeSeriesSplit` CV by nearly 3× (`CV RMSE ₹14.13` vs. `₹41.13` GBR and `₹42.10` RF) because log-linear models extrapolate smoothly above rising historical price ceilings, whereas tree ensembles cannot extrapolate beyond prior training leaf maxima (`₹361.96`).
 - **Held-Out Test Evaluation:** On the untouched `Nov-17`–`Nov-20` test window, Tuned ElasticNet beat both Naive baselines (`MAE ₹23.25`, `RMSE ₹37.66`, `R² 0.9136`), with errors driven primarily by two unannounced exogenous corporate shocks (`Sep-18` RBI intervention and `Apr-19` surprise quarterly loss, accounting for **67.1%** of test squared error).
 
 ---
 
-## 6. How to Run Locally
+## 6. Model Compatibility & How to Run Locally
 
-1. **Clone the repository and install dependencies:**
-   ```bash
-   git clone https://github.com/soyel-03/YES-BANK-.git
-   cd YES-BANK-
-   pip install -r requirements.txt
-   ```
-2. **Execute the notebooks from a fresh kernel:**
-   ```bash
-   cd notebooks
-   python -m nbconvert --to notebook --execute --inplace YES_Bank_Stock_Price_EDA.ipynb
-   python -m nbconvert --to notebook --execute --inplace YES_Bank_Stock_Price_ML_Prediction.ipynb
-   ```
-3. **Verify the saved model artifact:**
-   ```python
-   import joblib
-   artifact = joblib.load("models/yes_bank_best_elasticnet_model.joblib")
-   print(artifact["model_name"], artifact["test_metrics"])
-   ```
+- **Zero-Warning `.joblib` Persistence:** `models/yes_bank_best_elasticnet_model.joblib` was serialized using **`scikit-learn==1.8.0`** (pinned in `requirements.txt`) and verified for zero `InconsistentVersionWarning` upon reload.
+- **Cross-Version Portable Backup:** `models/yes_bank_best_elasticnet_params.json` stores pure scalar weights, scaler moments, and transforms; `predict.py` automatically reproduces identical predictions (`max_abs_diff = 0.00e+00`) across any Python/scikit-learn release.
 
-> **Deployment Note:** Saving `models/yes_bank_best_elasticnet_model.joblib` verifies offline serialization and prediction parity; live production deployment would additionally require an inference API service, automated data ingestion, schema validation, monitoring, and security controls.
+```bash
+# 1. Clone the repository & install exact verified dependencies
+git clone https://github.com/soyel-03/YES-BANK-.git
+cd YES-BANK-
+pip install -r requirements.txt
+
+# 2. Run the standalone model compatibility, parity & test verification check
+python predict.py
+
+# 3. Re-execute both notebooks cleanly from a fresh kernel
+cd notebooks
+python -m nbconvert --to notebook --execute --inplace YES_Bank_Stock_Price_EDA.ipynb
+python -m nbconvert --to notebook --execute --inplace YES_Bank_Stock_Price_ML_Prediction.ipynb
+```
+
+> **Deployment Note:** Saving `models/yes_bank_best_elasticnet_model.joblib` and `models/yes_bank_best_elasticnet_params.json` verifies offline serialization and prediction parity; live production deployment would additionally require an inference API service, automated data ingestion, schema validation, monitoring, and security controls.
